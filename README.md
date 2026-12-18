@@ -1,4 +1,20 @@
+<div align="center">
+
+<a href="https://hexlet.io/?utm_source=github&utm_medium=link&utm_campaign=project-devops-deploy">
+    <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hexlet/brand-assets/master/images/svg/hexlet_wordmark_white_rus.svg">
+        <img src="https://raw.githubusercontent.com/Hexlet/brand-assets/master/images/svg/hexlet_wordmark_primary_rus.svg" alt="Хекслет" height="64">
+    </picture>
+</a>
+
 # Project DevOps Deploy
+
+[![CI](https://github.com/hexlet-components/project-devops-deploy/actions/workflows/ci.yml/badge.svg)](https://github.com/hexlet-components/project-devops-deploy/actions/workflows/ci.yml)
+[![Check](https://github.com/hexlet-components/project-devops-deploy/actions/workflows/check.yml/badge.svg)](https://github.com/hexlet-components/project-devops-deploy/actions/workflows/check.yml)
+
+</div>
+
+Проект создаёт и поддерживает команда [Хекслета](https://hexlet.io/?utm_source=github&utm_medium=link&utm_campaign=project-devops-deploy), образовательного проекта.
 
 Bulletin board service.
 
@@ -50,6 +66,7 @@ All other variables supported by Spring Boot can be overridden the same way; che
 ### Backend (local dev profile)
 
 1. Install prerequisites from the **Requirements** section.
+
 2. From the repository root start the backend:
 
     ```bash
@@ -78,6 +95,7 @@ All other variables supported by Spring Boot can be overridden the same way; che
 ### Production profile on a single host
 
 1. Export the environment variables from the table above (DB access, S3 storage, `JAVA_OPTS`, etc.). The defaults in `application-prod.yml` show the exact property names if you need to double-check.
+
 2. Build and launch the backend:
 
     ```bash
@@ -98,6 +116,7 @@ See [Makefile](./Makefile)
 ### Development
 
 1. Install Node.js 24 LTS (or newer) and npm.
+
 2. Install dependencies and start the Vite dev server:
 
     ```bash
@@ -183,8 +202,8 @@ Override the host/port with `MANAGEMENT_SERVER_PORT` if you changed it; no Prome
 1. Start backend: `make run` (uses in-memory H2 and local filesystem storage under `/tmp/bulletin-images`).
 2. Start frontend dev server: `cd frontend && npm install && npm run dev`.
 3. In React Admin:
-    - Create a bulletin or edit an existing one.
-    - Use the “Upload image” field; after save, the image preview should load via the generated `imageUrl`.
+   - Create a bulletin or edit an existing one.
+   - Use the “Upload image” field; after save, the image preview should load via the generated `imageUrl`.
 4. Verify backend log: look for `Stored image` entries or check `/tmp/bulletin-images` for a new file. Refresh the bulletin show page to ensure the presigned/local URL still renders.
 
 ### Production / S3
@@ -193,7 +212,7 @@ Override the host/port with `MANAGEMENT_SERVER_PORT` if you changed it; no Prome
 2. Deploy backend (e.g., `java -jar build/libs/project-devops-deploy-0.0.1-SNAPSHOT.jar`).
 3. In the frontend (local or deployed), upload an image for a bulletin.
 4. Confirm expected behavior:
-    - Response from `/api/files/upload` contains a non-empty `key`.
-    - Image shows up in bulletin show view (URL should either point to CDN or be a presigned S3 link).
-    - Object exists in S3 bucket (check via AWS console or `aws s3 ls s3://your-bucket/bulletins/...`).
+   - Response from `/api/files/upload` contains a non-empty `key`.
+   - Image shows up in bulletin show view (URL should either point to CDN or be a presigned S3 link).
+   - Object exists in S3 bucket (check via AWS console or `aws s3 ls s3://your-bucket/bulletins/...`).
 5. Optional: run `curl -I "$(curl -s .../api/files/view?key=... | jq -r .url)"` to ensure the presigned URL is valid from the production environment.
